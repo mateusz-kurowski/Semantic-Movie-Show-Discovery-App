@@ -1,0 +1,977 @@
+{
+	"type": "diff",
+	"version": "9",
+	"dialect": "postgres",
+	"id": "61cad39a-9f03-4658-8e50-418f38f07022",
+	"prevIds": ["e76a15a5-44ec-4531-b89f-85a45477692d"],
+	"footprints": [
+		{
+			"statementType": "create_table",
+			"statementTarget": ["table", "public", "chats"],
+			"writes": [
+				"s|tbl|public.chats",
+				"n|tbl|public.chats",
+				"e|tbl|public.chats",
+				"n|rel|public.chats",
+				"n|type|public.chats",
+				"n|rel|public.chats_pkey"
+			],
+			"reads": ["n|sch|public"]
+		},
+		{
+			"statementType": "create_table",
+			"statementTarget": ["table", "public", "messages"],
+			"writes": [
+				"s|tbl|public.messages",
+				"n|tbl|public.messages",
+				"e|tbl|public.messages",
+				"n|rel|public.messages",
+				"n|type|public.messages",
+				"n|rel|public.messages_pkey"
+			],
+			"reads": ["n|sch|public"]
+		},
+		{
+			"statementType": "create_table",
+			"statementTarget": ["table", "public", "watchlist"],
+			"writes": [
+				"s|tbl|public.watchlist",
+				"n|tbl|public.watchlist",
+				"e|tbl|public.watchlist",
+				"n|rel|public.watchlist",
+				"n|type|public.watchlist",
+				"n|rel|public.watchlist_pkey"
+			],
+			"reads": ["n|sch|public"]
+		},
+		{
+			"statementType": "drop_fk",
+			"statementTarget": ["table", "public", "moviecompanylink"],
+			"writes": [
+				"s|fk|public.moviecompanylink.moviecompanylink_movieId_movie_id_fk",
+				"n|fk|public.moviecompanylink.moviecompanylink_movieId_movie_id_fk",
+				"e|fk|public.moviecompanylink.moviecompanylink_movieId_movie_id_fk",
+				"n|con|public.moviecompanylink.moviecompanylink_movieId_movie_id_fk"
+			],
+			"reads": [
+				"n|tbl|public.moviecompanylink",
+				"n|sch|public",
+				"e|col|public.moviecompanylink.movieId"
+			]
+		},
+		{
+			"statementType": "drop_fk",
+			"statementTarget": ["table", "public", "moviecountrylink"],
+			"writes": [
+				"s|fk|public.moviecountrylink.moviecountrylink_movieId_movie_id_fk",
+				"n|fk|public.moviecountrylink.moviecountrylink_movieId_movie_id_fk",
+				"e|fk|public.moviecountrylink.moviecountrylink_movieId_movie_id_fk",
+				"n|con|public.moviecountrylink.moviecountrylink_movieId_movie_id_fk"
+			],
+			"reads": [
+				"n|tbl|public.moviecountrylink",
+				"n|sch|public",
+				"e|col|public.moviecountrylink.movieId"
+			]
+		},
+		{
+			"statementType": "drop_fk",
+			"statementTarget": ["table", "public", "moviegenrelink"],
+			"writes": [
+				"s|fk|public.moviegenrelink.moviegenrelink_movieId_movie_id_fk",
+				"n|fk|public.moviegenrelink.moviegenrelink_movieId_movie_id_fk",
+				"e|fk|public.moviegenrelink.moviegenrelink_movieId_movie_id_fk",
+				"n|con|public.moviegenrelink.moviegenrelink_movieId_movie_id_fk"
+			],
+			"reads": [
+				"n|tbl|public.moviegenrelink",
+				"n|sch|public",
+				"e|col|public.moviegenrelink.movieId"
+			]
+		},
+		{
+			"statementType": "drop_fk",
+			"statementTarget": ["table", "public", "moviekeywordlink"],
+			"writes": [
+				"s|fk|public.moviekeywordlink.moviekeywordlink_movieId_movie_id_fk",
+				"n|fk|public.moviekeywordlink.moviekeywordlink_movieId_movie_id_fk",
+				"e|fk|public.moviekeywordlink.moviekeywordlink_movieId_movie_id_fk",
+				"n|con|public.moviekeywordlink.moviekeywordlink_movieId_movie_id_fk"
+			],
+			"reads": [
+				"n|tbl|public.moviekeywordlink",
+				"n|sch|public",
+				"e|col|public.moviekeywordlink.movieId"
+			]
+		},
+		{
+			"statementType": "drop_fk",
+			"statementTarget": ["table", "public", "movielanguagelink"],
+			"writes": [
+				"s|fk|public.movielanguagelink.movielanguagelink_movieId_movie_id_fk",
+				"n|fk|public.movielanguagelink.movielanguagelink_movieId_movie_id_fk",
+				"e|fk|public.movielanguagelink.movielanguagelink_movieId_movie_id_fk",
+				"n|con|public.movielanguagelink.movielanguagelink_movieId_movie_id_fk"
+			],
+			"reads": [
+				"n|tbl|public.movielanguagelink",
+				"n|sch|public",
+				"e|col|public.movielanguagelink.movieId"
+			]
+		},
+		{
+			"statementType": "add_column",
+			"statementTarget": ["column", "public", "moviecompanylink", "movie_id"],
+			"writes": [
+				"s|col|public.moviecompanylink.movie_id",
+				"n|col|public.moviecompanylink.movie_id",
+				"e|col|public.moviecompanylink.movie_id"
+			],
+			"reads": ["n|tbl|public.moviecompanylink", "n|sch|public"]
+		},
+		{
+			"statementType": "add_column",
+			"statementTarget": ["column", "public", "moviecountrylink", "movie_id"],
+			"writes": [
+				"s|col|public.moviecountrylink.movie_id",
+				"n|col|public.moviecountrylink.movie_id",
+				"e|col|public.moviecountrylink.movie_id"
+			],
+			"reads": ["n|tbl|public.moviecountrylink", "n|sch|public"]
+		},
+		{
+			"statementType": "add_column",
+			"statementTarget": ["column", "public", "moviegenrelink", "movie_id"],
+			"writes": [
+				"s|col|public.moviegenrelink.movie_id",
+				"n|col|public.moviegenrelink.movie_id",
+				"e|col|public.moviegenrelink.movie_id"
+			],
+			"reads": ["n|tbl|public.moviegenrelink", "n|sch|public"]
+		},
+		{
+			"statementType": "add_column",
+			"statementTarget": ["column", "public", "moviekeywordlink", "movie_id"],
+			"writes": [
+				"s|col|public.moviekeywordlink.movie_id",
+				"n|col|public.moviekeywordlink.movie_id",
+				"e|col|public.moviekeywordlink.movie_id"
+			],
+			"reads": ["n|tbl|public.moviekeywordlink", "n|sch|public"]
+		},
+		{
+			"statementType": "add_column",
+			"statementTarget": ["column", "public", "movielanguagelink", "movie_id"],
+			"writes": [
+				"s|col|public.movielanguagelink.movie_id",
+				"n|col|public.movielanguagelink.movie_id",
+				"e|col|public.movielanguagelink.movie_id"
+			],
+			"reads": ["n|tbl|public.movielanguagelink", "n|sch|public"]
+		},
+		{
+			"statementType": "drop_column",
+			"statementTarget": ["column", "public", "moviecompanylink", "movieId"],
+			"writes": [
+				"s|col|public.moviecompanylink.movieId",
+				"n|col|public.moviecompanylink.movieId",
+				"e|col|public.moviecompanylink.movieId"
+			],
+			"reads": ["n|tbl|public.moviecompanylink", "n|sch|public"]
+		},
+		{
+			"statementType": "drop_column",
+			"statementTarget": ["column", "public", "moviecountrylink", "movieId"],
+			"writes": [
+				"s|col|public.moviecountrylink.movieId",
+				"n|col|public.moviecountrylink.movieId",
+				"e|col|public.moviecountrylink.movieId"
+			],
+			"reads": ["n|tbl|public.moviecountrylink", "n|sch|public"]
+		},
+		{
+			"statementType": "drop_column",
+			"statementTarget": ["column", "public", "moviegenrelink", "movieId"],
+			"writes": [
+				"s|col|public.moviegenrelink.movieId",
+				"n|col|public.moviegenrelink.movieId",
+				"e|col|public.moviegenrelink.movieId"
+			],
+			"reads": ["n|tbl|public.moviegenrelink", "n|sch|public"]
+		},
+		{
+			"statementType": "drop_column",
+			"statementTarget": ["column", "public", "moviekeywordlink", "movieId"],
+			"writes": [
+				"s|col|public.moviekeywordlink.movieId",
+				"n|col|public.moviekeywordlink.movieId",
+				"e|col|public.moviekeywordlink.movieId"
+			],
+			"reads": ["n|tbl|public.moviekeywordlink", "n|sch|public"]
+		},
+		{
+			"statementType": "drop_column",
+			"statementTarget": ["column", "public", "movielanguagelink", "movieId"],
+			"writes": [
+				"s|col|public.movielanguagelink.movieId",
+				"n|col|public.movielanguagelink.movieId",
+				"e|col|public.movielanguagelink.movieId"
+			],
+			"reads": ["n|tbl|public.movielanguagelink", "n|sch|public"]
+		},
+		{
+			"statementType": "alter_pk",
+			"statementTarget": ["table", "public", "moviecompanylink"],
+			"writes": ["s|pk|public.moviecompanylink"],
+			"reads": [
+				"n|tbl|public.moviecompanylink",
+				"n|sch|public",
+				"n|col|public.moviecompanylink.movie_id",
+				"n|col|public.moviecompanylink.company_id"
+			],
+			"sharedWrites": [
+				"e|uniqueness|public.moviecompanylink.company_id.movieId"
+			]
+		},
+		{
+			"statementType": "alter_pk",
+			"statementTarget": ["table", "public", "moviecountrylink"],
+			"writes": ["s|pk|public.moviecountrylink"],
+			"reads": [
+				"n|tbl|public.moviecountrylink",
+				"n|sch|public",
+				"n|col|public.moviecountrylink.movie_id",
+				"n|col|public.moviecountrylink.country_id"
+			],
+			"sharedWrites": [
+				"e|uniqueness|public.moviecountrylink.country_id.movieId"
+			]
+		},
+		{
+			"statementType": "alter_pk",
+			"statementTarget": ["table", "public", "moviegenrelink"],
+			"writes": ["s|pk|public.moviegenrelink"],
+			"reads": [
+				"n|tbl|public.moviegenrelink",
+				"n|sch|public",
+				"n|col|public.moviegenrelink.movie_id",
+				"n|col|public.moviegenrelink.genre_id"
+			],
+			"sharedWrites": ["e|uniqueness|public.moviegenrelink.genre_id.movieId"]
+		},
+		{
+			"statementType": "alter_pk",
+			"statementTarget": ["table", "public", "moviekeywordlink"],
+			"writes": ["s|pk|public.moviekeywordlink"],
+			"reads": [
+				"n|tbl|public.moviekeywordlink",
+				"n|sch|public",
+				"n|col|public.moviekeywordlink.movie_id",
+				"n|col|public.moviekeywordlink.keyword_id"
+			],
+			"sharedWrites": [
+				"e|uniqueness|public.moviekeywordlink.keyword_id.movieId"
+			]
+		},
+		{
+			"statementType": "alter_pk",
+			"statementTarget": ["table", "public", "movielanguagelink"],
+			"writes": ["s|pk|public.movielanguagelink"],
+			"reads": [
+				"n|tbl|public.movielanguagelink",
+				"n|sch|public",
+				"n|col|public.movielanguagelink.movie_id",
+				"n|col|public.movielanguagelink.language_id"
+			],
+			"sharedWrites": [
+				"e|uniqueness|public.movielanguagelink.language_id.movieId"
+			]
+		},
+		{
+			"statementType": "create_fk",
+			"statementTarget": ["table", "public", "messages"],
+			"writes": [
+				"s|fk|public.messages.messages_chat_id_chats_id_fk",
+				"n|fk|public.messages.messages_chat_id_chats_id_fk",
+				"e|fk|public.messages.messages_chat_id_chats_id_fk",
+				"n|con|public.messages.messages_chat_id_chats_id_fk"
+			],
+			"reads": [
+				"n|tbl|public.messages",
+				"n|sch|public",
+				"n|tbl|public.chats",
+				"n|sch|public",
+				"n|col|public.messages.chat_id",
+				"n|col|public.chats.id",
+				"e|uniqueness|public.chats.id"
+			]
+		},
+		{
+			"statementType": "create_fk",
+			"statementTarget": ["table", "public", "moviecompanylink"],
+			"writes": [
+				"s|fk|public.moviecompanylink.moviecompanylink_movie_id_movie_id_fk",
+				"n|fk|public.moviecompanylink.moviecompanylink_movie_id_movie_id_fk",
+				"e|fk|public.moviecompanylink.moviecompanylink_movie_id_movie_id_fk",
+				"n|con|public.moviecompanylink.moviecompanylink_movie_id_movie_id_fk"
+			],
+			"reads": [
+				"n|tbl|public.moviecompanylink",
+				"n|sch|public",
+				"n|tbl|public.movie",
+				"n|sch|public",
+				"n|col|public.moviecompanylink.movie_id",
+				"n|col|public.movie.id",
+				"e|uniqueness|public.movie.id"
+			]
+		},
+		{
+			"statementType": "create_fk",
+			"statementTarget": ["table", "public", "moviecountrylink"],
+			"writes": [
+				"s|fk|public.moviecountrylink.moviecountrylink_movie_id_movie_id_fk",
+				"n|fk|public.moviecountrylink.moviecountrylink_movie_id_movie_id_fk",
+				"e|fk|public.moviecountrylink.moviecountrylink_movie_id_movie_id_fk",
+				"n|con|public.moviecountrylink.moviecountrylink_movie_id_movie_id_fk"
+			],
+			"reads": [
+				"n|tbl|public.moviecountrylink",
+				"n|sch|public",
+				"n|tbl|public.movie",
+				"n|sch|public",
+				"n|col|public.moviecountrylink.movie_id",
+				"n|col|public.movie.id",
+				"e|uniqueness|public.movie.id"
+			]
+		},
+		{
+			"statementType": "create_fk",
+			"statementTarget": ["table", "public", "moviegenrelink"],
+			"writes": [
+				"s|fk|public.moviegenrelink.moviegenrelink_movie_id_movie_id_fk",
+				"n|fk|public.moviegenrelink.moviegenrelink_movie_id_movie_id_fk",
+				"e|fk|public.moviegenrelink.moviegenrelink_movie_id_movie_id_fk",
+				"n|con|public.moviegenrelink.moviegenrelink_movie_id_movie_id_fk"
+			],
+			"reads": [
+				"n|tbl|public.moviegenrelink",
+				"n|sch|public",
+				"n|tbl|public.movie",
+				"n|sch|public",
+				"n|col|public.moviegenrelink.movie_id",
+				"n|col|public.movie.id",
+				"e|uniqueness|public.movie.id"
+			]
+		},
+		{
+			"statementType": "create_fk",
+			"statementTarget": ["table", "public", "moviekeywordlink"],
+			"writes": [
+				"s|fk|public.moviekeywordlink.moviekeywordlink_movie_id_movie_id_fk",
+				"n|fk|public.moviekeywordlink.moviekeywordlink_movie_id_movie_id_fk",
+				"e|fk|public.moviekeywordlink.moviekeywordlink_movie_id_movie_id_fk",
+				"n|con|public.moviekeywordlink.moviekeywordlink_movie_id_movie_id_fk"
+			],
+			"reads": [
+				"n|tbl|public.moviekeywordlink",
+				"n|sch|public",
+				"n|tbl|public.movie",
+				"n|sch|public",
+				"n|col|public.moviekeywordlink.movie_id",
+				"n|col|public.movie.id",
+				"e|uniqueness|public.movie.id"
+			]
+		},
+		{
+			"statementType": "create_fk",
+			"statementTarget": ["table", "public", "movielanguagelink"],
+			"writes": [
+				"s|fk|public.movielanguagelink.movielanguagelink_movie_id_movie_id_fk",
+				"n|fk|public.movielanguagelink.movielanguagelink_movie_id_movie_id_fk",
+				"e|fk|public.movielanguagelink.movielanguagelink_movie_id_movie_id_fk",
+				"n|con|public.movielanguagelink.movielanguagelink_movie_id_movie_id_fk"
+			],
+			"reads": [
+				"n|tbl|public.movielanguagelink",
+				"n|sch|public",
+				"n|tbl|public.movie",
+				"n|sch|public",
+				"n|col|public.movielanguagelink.movie_id",
+				"n|col|public.movie.id",
+				"e|uniqueness|public.movie.id"
+			]
+		},
+		{
+			"statementType": "create_fk",
+			"statementTarget": ["table", "public", "watchlist"],
+			"writes": [
+				"s|fk|public.watchlist.watchlist_movie_id_movie_id_fk",
+				"n|fk|public.watchlist.watchlist_movie_id_movie_id_fk",
+				"e|fk|public.watchlist.watchlist_movie_id_movie_id_fk",
+				"n|con|public.watchlist.watchlist_movie_id_movie_id_fk"
+			],
+			"reads": [
+				"n|tbl|public.watchlist",
+				"n|sch|public",
+				"n|tbl|public.movie",
+				"n|sch|public",
+				"n|col|public.watchlist.movie_id",
+				"n|col|public.movie.id",
+				"e|uniqueness|public.movie.id"
+			]
+		}
+	],
+	"deltas": [
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"name": "chats",
+				"isRlsEnabled": false,
+				"entityType": "tables"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"name": "messages",
+				"isRlsEnabled": false,
+				"entityType": "tables"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"name": "watchlist",
+				"isRlsEnabled": false,
+				"entityType": "tables"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "chats",
+				"name": "id",
+				"type": "text",
+				"typeSchema": null,
+				"notNull": true,
+				"dimensions": 0,
+				"default": null,
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "chats",
+				"name": "user_id",
+				"type": "text",
+				"typeSchema": null,
+				"notNull": true,
+				"dimensions": 0,
+				"default": null,
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "chats",
+				"name": "title",
+				"type": "text",
+				"typeSchema": null,
+				"notNull": true,
+				"dimensions": 0,
+				"default": "'Nowa konwersacja'",
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "chats",
+				"name": "created_at",
+				"type": "timestamp with time zone",
+				"typeSchema": null,
+				"notNull": true,
+				"dimensions": 0,
+				"default": "now()",
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "chats",
+				"name": "updated_at",
+				"type": "timestamp with time zone",
+				"typeSchema": null,
+				"notNull": true,
+				"dimensions": 0,
+				"default": "now()",
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "messages",
+				"name": "id",
+				"type": "text",
+				"typeSchema": null,
+				"notNull": true,
+				"dimensions": 0,
+				"default": null,
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "messages",
+				"name": "chat_id",
+				"type": "text",
+				"typeSchema": null,
+				"notNull": true,
+				"dimensions": 0,
+				"default": null,
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "messages",
+				"name": "role",
+				"type": "text",
+				"typeSchema": null,
+				"notNull": true,
+				"dimensions": 0,
+				"default": null,
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "messages",
+				"name": "content",
+				"type": "text",
+				"typeSchema": null,
+				"notNull": true,
+				"dimensions": 0,
+				"default": null,
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "messages",
+				"name": "created_at",
+				"type": "timestamp with time zone",
+				"typeSchema": null,
+				"notNull": true,
+				"dimensions": 0,
+				"default": "now()",
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "moviecompanylink",
+				"name": "movie_id",
+				"type": "bigint",
+				"typeSchema": null,
+				"notNull": true,
+				"dimensions": 0,
+				"default": null,
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "moviecountrylink",
+				"name": "movie_id",
+				"type": "bigint",
+				"typeSchema": null,
+				"notNull": true,
+				"dimensions": 0,
+				"default": null,
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "moviegenrelink",
+				"name": "movie_id",
+				"type": "bigint",
+				"typeSchema": null,
+				"notNull": true,
+				"dimensions": 0,
+				"default": null,
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "moviekeywordlink",
+				"name": "movie_id",
+				"type": "bigint",
+				"typeSchema": null,
+				"notNull": true,
+				"dimensions": 0,
+				"default": null,
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "movielanguagelink",
+				"name": "movie_id",
+				"type": "bigint",
+				"typeSchema": null,
+				"notNull": true,
+				"dimensions": 0,
+				"default": null,
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "watchlist",
+				"name": "id",
+				"type": "bigserial",
+				"typeSchema": null,
+				"notNull": true,
+				"dimensions": 0,
+				"default": null,
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "watchlist",
+				"name": "user_id",
+				"type": "varchar",
+				"typeSchema": null,
+				"notNull": true,
+				"dimensions": 0,
+				"default": null,
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "watchlist",
+				"name": "movie_id",
+				"type": "bigint",
+				"typeSchema": null,
+				"notNull": true,
+				"dimensions": 0,
+				"default": null,
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "watchlist",
+				"name": "created_at",
+				"type": "date",
+				"typeSchema": null,
+				"notNull": true,
+				"dimensions": 0,
+				"default": "now()",
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "messages",
+				"name": "messages_chat_id_chats_id_fk",
+				"nameExplicit": false,
+				"columns": ["chat_id"],
+				"schemaTo": "public",
+				"tableTo": "chats",
+				"columnsTo": ["id"],
+				"onUpdate": "NO ACTION",
+				"onDelete": "CASCADE",
+				"entityType": "fks"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "moviecompanylink",
+				"name": "moviecompanylink_movie_id_movie_id_fk",
+				"nameExplicit": false,
+				"columns": ["movie_id"],
+				"schemaTo": "public",
+				"tableTo": "movie",
+				"columnsTo": ["id"],
+				"onUpdate": "NO ACTION",
+				"onDelete": "NO ACTION",
+				"entityType": "fks"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "moviecountrylink",
+				"name": "moviecountrylink_movie_id_movie_id_fk",
+				"nameExplicit": false,
+				"columns": ["movie_id"],
+				"schemaTo": "public",
+				"tableTo": "movie",
+				"columnsTo": ["id"],
+				"onUpdate": "NO ACTION",
+				"onDelete": "NO ACTION",
+				"entityType": "fks"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "moviegenrelink",
+				"name": "moviegenrelink_movie_id_movie_id_fk",
+				"nameExplicit": false,
+				"columns": ["movie_id"],
+				"schemaTo": "public",
+				"tableTo": "movie",
+				"columnsTo": ["id"],
+				"onUpdate": "NO ACTION",
+				"onDelete": "NO ACTION",
+				"entityType": "fks"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "moviekeywordlink",
+				"name": "moviekeywordlink_movie_id_movie_id_fk",
+				"nameExplicit": false,
+				"columns": ["movie_id"],
+				"schemaTo": "public",
+				"tableTo": "movie",
+				"columnsTo": ["id"],
+				"onUpdate": "NO ACTION",
+				"onDelete": "NO ACTION",
+				"entityType": "fks"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "movielanguagelink",
+				"name": "movielanguagelink_movie_id_movie_id_fk",
+				"nameExplicit": false,
+				"columns": ["movie_id"],
+				"schemaTo": "public",
+				"tableTo": "movie",
+				"columnsTo": ["id"],
+				"onUpdate": "NO ACTION",
+				"onDelete": "NO ACTION",
+				"entityType": "fks"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "watchlist",
+				"name": "watchlist_movie_id_movie_id_fk",
+				"nameExplicit": false,
+				"columns": ["movie_id"],
+				"schemaTo": "public",
+				"tableTo": "movie",
+				"columnsTo": ["id"],
+				"onUpdate": "NO ACTION",
+				"onDelete": "NO ACTION",
+				"entityType": "fks"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "chats",
+				"name": "chats_pkey",
+				"columns": ["id"],
+				"nameExplicit": false,
+				"entityType": "pks"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "messages",
+				"name": "messages_pkey",
+				"columns": ["id"],
+				"nameExplicit": false,
+				"entityType": "pks"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "watchlist",
+				"name": "watchlist_pkey",
+				"columns": ["id"],
+				"nameExplicit": false,
+				"entityType": "pks"
+			}
+		},
+		{
+			"op": "drop",
+			"key": "columns\u0000[\"public\",\"moviecompanylink\",\"movieId\"]"
+		},
+		{
+			"op": "drop",
+			"key": "columns\u0000[\"public\",\"moviecountrylink\",\"movieId\"]"
+		},
+		{
+			"op": "drop",
+			"key": "columns\u0000[\"public\",\"moviegenrelink\",\"movieId\"]"
+		},
+		{
+			"op": "drop",
+			"key": "columns\u0000[\"public\",\"moviekeywordlink\",\"movieId\"]"
+		},
+		{
+			"op": "drop",
+			"key": "columns\u0000[\"public\",\"movielanguagelink\",\"movieId\"]"
+		},
+		{
+			"op": "drop",
+			"key": "fks\u0000[\"public\",\"moviecompanylink\",\"moviecompanylink_movieId_movie_id_fk\"]"
+		},
+		{
+			"op": "drop",
+			"key": "fks\u0000[\"public\",\"moviecountrylink\",\"moviecountrylink_movieId_movie_id_fk\"]"
+		},
+		{
+			"op": "drop",
+			"key": "fks\u0000[\"public\",\"moviegenrelink\",\"moviegenrelink_movieId_movie_id_fk\"]"
+		},
+		{
+			"op": "drop",
+			"key": "fks\u0000[\"public\",\"moviekeywordlink\",\"moviekeywordlink_movieId_movie_id_fk\"]"
+		},
+		{
+			"op": "drop",
+			"key": "fks\u0000[\"public\",\"movielanguagelink\",\"movielanguagelink_movieId_movie_id_fk\"]"
+		},
+		{
+			"op": "alter",
+			"key": "pks\u0000[\"public\",\"moviecompanylink\",\"moviecompanylink_pkey\"]",
+			"set": {
+				"columns": ["movie_id", "company_id"]
+			}
+		},
+		{
+			"op": "alter",
+			"key": "pks\u0000[\"public\",\"moviecountrylink\",\"moviecountrylink_pkey\"]",
+			"set": {
+				"columns": ["movie_id", "country_id"]
+			}
+		},
+		{
+			"op": "alter",
+			"key": "pks\u0000[\"public\",\"moviegenrelink\",\"moviegenrelink_pkey\"]",
+			"set": {
+				"columns": ["movie_id", "genre_id"]
+			}
+		},
+		{
+			"op": "alter",
+			"key": "pks\u0000[\"public\",\"moviekeywordlink\",\"moviekeywordlink_pkey\"]",
+			"set": {
+				"columns": ["movie_id", "keyword_id"]
+			}
+		},
+		{
+			"op": "alter",
+			"key": "pks\u0000[\"public\",\"movielanguagelink\",\"movielanguagelink_pkey\"]",
+			"set": {
+				"columns": ["movie_id", "language_id"]
+			}
+		}
+	]
+}

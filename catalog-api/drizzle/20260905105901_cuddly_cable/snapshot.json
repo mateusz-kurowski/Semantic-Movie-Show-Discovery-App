@@ -1,0 +1,37 @@
+{
+	"type": "diff",
+	"version": "9",
+	"dialect": "postgres",
+	"id": "3f290a07-fabf-4d2b-bdfa-bd9d1eadb879",
+	"prevIds": ["61cad39a-9f03-4658-8e50-418f38f07022"],
+	"footprints": [
+		{
+			"statementType": "add_column",
+			"statementTarget": ["column", "public", "messages", "movies"],
+			"writes": [
+				"s|col|public.messages.movies",
+				"n|col|public.messages.movies",
+				"e|col|public.messages.movies"
+			],
+			"reads": ["n|tbl|public.messages", "n|sch|public"]
+		}
+	],
+	"deltas": [
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "messages",
+				"name": "movies",
+				"type": "jsonb",
+				"typeSchema": null,
+				"notNull": false,
+				"dimensions": 0,
+				"default": null,
+				"generated": null,
+				"identity": null,
+				"entityType": "columns"
+			}
+		}
+	]
+}

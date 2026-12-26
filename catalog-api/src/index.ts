@@ -5,7 +5,6 @@ import { auth, OpenAPI } from "./auth";
 import { validateEnvs } from "./models/envModel";
 import betterAuthRoutes from "./routes/betterAuth";
 import chatRoutes from "./routes/chatRoutes";
-import embeddingRoutes from "./routes/embeddingRoutes";
 import movieRoutes from "./routes/movieRoutes";
 import searchRoutes from "./routes/searchRoutes";
 import watchlistRoutes from "./routes/watchlistRoutes";
@@ -30,7 +29,6 @@ const app = new Elysia({ name: "api", prefix: "/api" })
 		}),
 	)
 	.use(betterAuthRoutes)
-	.use(embeddingRoutes)
 	.use(searchRoutes)
 	.use(movieRoutes)
 	.mount(auth.handler)

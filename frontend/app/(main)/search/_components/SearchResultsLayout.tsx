@@ -91,88 +91,52 @@ const SearchResultsLayout = ({ phrase }: SearchResultsLayoutProps) => {
 	}, [fetchNextResultPage, hasMoreResults, isFetchingMoreResults]);
 
 	return (
-		<main className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col gap-6 px-4 py-8 sm:px-6 lg:px-8">
-			<div className="top-results-section flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-				<div className="title-and-count-section flex flex-col items-start gap-2">
-					<p className="text-xs font-semibold tracking-[0.1em] text-outline uppercase">
-						Semantic match
-					</p>
-					<h1 className="text-2xl leading-8 font-bold tracking-[-0.03em] sm:text-3xl sm:leading-9">
-						<span className="text-primary">“{phrase}”</span>
-					</h1>
-					{search.data && (
-						<p
-							aria-live="polite"
-							className="flex items-center gap-2.5 text-sm text-outline"
-						>
-							<span>
-								<span className="font-medium text-on-surface">
-									{results.length} films
-								</span>{" "}
-								ranked by meaning
-							</span>
+		<main className="mx-auto flex w-full max-w-360 flex-1 flex-row gap-6 px-4 py-8 sm:px-6 lg:px-8">
+			<div className="min-w-0 flex-1">
+				<div className="top-results-section flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+					<div className="title-and-count-section flex flex-col items-start gap-2">
+						<p className="text-xs font-semibold tracking-widest text-outline uppercase">
+							Semantic match
 						</p>
-					)}
-					<Link
-						href={`/ask?q=${encodeURIComponent(phrase)}`}
-						className="mt-1 inline-flex h-8 items-center gap-1.5 rounded-full border border-border px-3 text-[13px] font-medium text-on-surface-variant transition-colors hover:border-primary/40 hover:text-primary"
-					>
-						<Sparkles className="size-3.5" aria-hidden="true" />
-						Ask AI about this search
-					</Link>
-				</div>
-				<SearchForm
-					togglesVisible={false}
-					defaultValue={phrase || ""}
-					btnVisible={false}
-					icon={<Search />}
-					compact
-				/>
-			</div>
-			{search.isPending && (
-				<div
-					className={SKELETON_GRID_CLASS}
-					aria-label="Loading search results"
-					role="status"
-				>
-					{Array.from({ length: 12 }, (_, i) => `skeleton-${i}`).map((key) => (
-						<Skeleton key={key} className="aspect-[2/3] w-full rounded-2xl" />
-					))}
-				</div>
-			)}
-			{search.isError && (
-				<div className="flex flex-col items-center gap-5">
-					<EmptyState
-						icon={Frown}
-						title="Couldn't run that search"
-						description={search.error.message}
+						<h1 className="text-2xl leading-8 font-bold tracking-[-0.03em] sm:text-3xl sm:leading-9">
+							<span className="text-primary">“{phrase}”</span>
+						</h1>
+						{search.data && (
+							<p
+								aria-live="polite"
+								className="flex items-center gap-2.5 text-sm text-outline"
+							>
+								<span>
+									<span className="font-medium text-on-surface">
+										{results.length} films
+									</span>{" "}
+									ranked by meaning
+								</span>
+							</p>
+						)}
+						<Link
+							href={`/ask?q=${encodeURIComponent(phrase)}`}
+							className="mt-1 inline-flex h-8 items-center gap-1.5 rounded-full border border-border px-3 text-[13px] font-medium text-on-surface-variant transition-colors hover:border-primary/40 hover:text-primary"
+						>
+							<Sparkles className="size-3.5" aria-hidden="true" />
+							Ask AI about this search
+						</Link>
+					</div>
+					<SearchForm
+						togglesVisible={false}
+						defaultValue={phrase || ""}
+						btnVisible={false}
+						icon={<Search />}
+						compact
 					/>
-					<Button
-						variant="outline"
-						className="h-9 cursor-pointer rounded-full px-4 text-sm"
-						onClick={() => void search.refetch()}
-					>
-						Retry
-					</Button>
 				</div>
-			)}
-			{!search.isPending && !search.isError && results.length === 0 && (
-				<EmptyState
-					icon={Bookmark}
-					title="No matches found"
-					description="Try describing the feeling, plot, or film a little differently."
-				/>
-			)}
-			{results.length > 0 && <MoviesGrid movies={movies} />}
-			{hasMoreResults && (
-				<div
-					ref={loadMoreRef}
-					aria-hidden="true"
-					data-testid="search-results-sentinel"
-					className={SKELETON_GRID_CLASS}
-				>
-					{isFetchingMoreResults &&
-						Array.from({ length: 5 }, (_, i) => `more-skeleton-${i}`).map(
+				{search.isPending && (
+					<div
+						className={SKELETON_GRID_CLASS}
+						aria-label="Loading search results"
+						role="status"
+					>
+						{Array.from({ length: 12 }, (_, i) => `skeleton-${i}`).map(
 							(key) => (
 								<Skeleton
 									key={key}
@@ -180,22 +144,65 @@ const SearchResultsLayout = ({ phrase }: SearchResultsLayoutProps) => {
 								/>
 							),
 						)}
-				</div>
-			)}
-			{search.isFetchNextPageError && (
-				<div className="flex items-center justify-center gap-2">
-					<p className="text-sm text-destructive">
-						Could not load more results.
-					</p>
-					<Button
-						variant="outline"
-						className="h-8 cursor-pointer rounded-full px-3 text-[13px]"
-						onClick={() => void fetchNextResultPage()}
+					</div>
+				)}
+				{search.isError && (
+					<div className="flex flex-col items-center gap-5">
+						<EmptyState
+							icon={Frown}
+							title="Couldn't run that search"
+							description={search.error.message}
+						/>
+						<Button
+							variant="outline"
+							className="h-9 cursor-pointer rounded-full px-4 text-sm"
+							onClick={() => void search.refetch()}
+						>
+							Retry
+						</Button>
+					</div>
+				)}
+				{!search.isPending && !search.isError && results.length === 0 && (
+					<EmptyState
+						icon={Bookmark}
+						title="No matches found"
+						description="Try describing the feeling, plot, or film a little differently."
+					/>
+				)}
+				{results.length > 0 && <MoviesGrid movies={movies} />}
+				{hasMoreResults && (
+					<div
+						ref={loadMoreRef}
+						aria-hidden="true"
+						data-testid="search-results-sentinel"
+						className={SKELETON_GRID_CLASS}
 					>
-						Retry
-					</Button>
-				</div>
-			)}
+						{isFetchingMoreResults &&
+							Array.from({ length: 5 }, (_, i) => `more-skeleton-${i}`).map(
+								(key) => (
+									<Skeleton
+										key={key}
+										className="aspect-[2/3] w-full rounded-2xl"
+									/>
+								),
+							)}
+					</div>
+				)}
+				{search.isFetchNextPageError && (
+					<div className="flex items-center justify-center gap-2">
+						<p className="text-sm text-destructive">
+							Could not load more results.
+						</p>
+						<Button
+							variant="outline"
+							className="h-8 cursor-pointer rounded-full px-3 text-[13px]"
+							onClick={() => void fetchNextResultPage()}
+						>
+							Retry
+						</Button>
+					</div>
+				)}
+			</div>
 		</main>
 	);
 };

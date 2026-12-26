@@ -1,13 +1,12 @@
 "use client";
 import { Bookmark, BookmarkCheck, Star } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import type { Movie } from "@/lib/api/movies";
 import { useWatchlistEntry } from "@/lib/hooks/useWatchlistEntry";
-import { getTmdbImageUrl } from "@/lib/utils/tmdbUtils";
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import { Card, CardDescription, CardHeader, CardTitle } from "../ui/card";
+import TmdbImage from "./tmdb-image";
 
 const MovieCard = ({
 	movie,
@@ -25,19 +24,19 @@ const MovieCard = ({
 			<Link href={`/movies/${movie.id}`}>
 				<div className="absolute inset-0 z-30 " />
 				<div className="relative">
-					<Image
-						src={getTmdbImageUrl(movie.poster_path)}
+					<TmdbImage
+						path={movie.poster_path}
 						alt={movie.title}
-						className="relative z-20 aspect-[2/3] w-full rounded-t-2xl bg-muted object-cover"
-						width={500}
+						className="relative z-20 aspect-2/3 w-full rounded-t-2xl bg-muted object-cover"
+						width={200}
 						loading={priority ? undefined : "lazy"}
-						height={750}
+						height={300}
 						sizes="(max-width: 768px) 50vw, 33vw"
-						priority={priority}
+						preload={priority}
 					/>
 					<div
 						aria-hidden="true"
-						className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-20 bg-gradient-to-t from-black/55 to-transparent"
+						className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-20 bg-linear-to-t from-black/55 to-transparent"
 					/>
 				</div>
 				{watchlist.canSave && (

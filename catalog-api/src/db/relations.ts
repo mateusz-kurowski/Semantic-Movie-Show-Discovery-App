@@ -1,187 +1,194 @@
-import { relations } from "drizzle-orm";
-import {
-	account,
-	session,
-	user,
-	usermoviefavorite,
-	usermovierating,
-	usermoviewatchlist,
-} from "./auth-schema";
-import {
-	company,
-	country,
-	genre,
-	keyword,
-	language,
-	movie,
-	moviecompanylink,
-	moviecountrylink,
-	moviegenrelink,
-	moviekeywordlink,
-	movielanguagelink,
-} from "./catalog-schema";
+import { defineRelations } from "drizzle-orm";
+import * as schema from "./schema";
 
-// Auth relations
-export const userRelations = relations(user, ({ many }) => ({
-	sessions: many(session),
-	accounts: many(account),
-	favorites: many(usermoviefavorite),
-	watchlists: many(usermoviewatchlist),
-	ratings: many(usermovierating),
-}));
-
-export const sessionRelations = relations(session, ({ one }) => ({
-	user: one(user, {
-		fields: [session.userId],
-		references: [user.id],
-	}),
-}));
-
-export const accountRelations = relations(account, ({ one }) => ({
-	user: one(user, {
-		fields: [account.userId],
-		references: [user.id],
-	}),
-}));
-
-export const usermoviefavoriteRelations = relations(
-	usermoviefavorite,
-	({ one }) => ({
-		user: one(user, {
-			fields: [usermoviefavorite.userId],
-			references: [user.id],
+export const relations = defineRelations(schema, (r) => ({
+	account: {
+		user: r.one.user({
+			from: r.account.userId,
+			to: r.user.id,
 		}),
-		movie: one(movie, {
-			fields: [usermoviefavorite.movieId],
-			references: [movie.id],
+	},
+	user: {
+		accounts: r.many.account(),
+		sessions: r.many.session(),
+		moviesViaUsermoviefavorite: r.many.movie({
+			alias: "movie_id_user_id_via_usermoviefavorite",
 		}),
-	}),
-);
-
-export const usermoviewatchlistRelations = relations(
-	usermoviewatchlist,
-	({ one }) => ({
-		user: one(user, {
-			fields: [usermoviewatchlist.userId],
-			references: [user.id],
+		usermoviefavorites: r.many.usermoviefavorite(),
+		moviesViaUsermovierating: r.many.movie({
+			alias: "movie_id_user_id_via_usermovierating",
 		}),
-		movie: one(movie, {
-			fields: [usermoviewatchlist.movieId],
-			references: [movie.id],
+		usermovieratings: r.many.usermovierating(),
+		moviesViaUsermoviewatchlist: r.many.movie({
+			alias: "movie_id_user_id_via_usermoviewatchlist",
 		}),
-	}),
-);
-
-export const usermovieratingRelations = relations(
-	usermovierating,
-	({ one }) => ({
-		user: one(user, {
-			fields: [usermovierating.userId],
-			references: [user.id],
+		usermoviewatchlists: r.many.usermoviewatchlist(),
+	},
+	messages: {
+		chat: r.one.chats({
+			from: r.messages.chatId,
+			to: r.chats.id,
 		}),
-		movie: one(movie, {
-			fields: [usermovierating.movieId],
-			references: [movie.id],
+	},
+	chats: {
+		messages: r.many.messages(),
+	},
+	company: {
+		movies: r.many.movie({
+			from: r.company.id.through(r.moviecompanylink.companyId),
+			to: r.movie.id.through(r.moviecompanylink.movieId),
 		}),
-	}),
-);
-
-// Catalog junction table relations
-export const moviecompanylinkRelations = relations(
-	moviecompanylink,
-	({ one }) => ({
-		company: one(company, {
-			fields: [moviecompanylink.companyId],
-			references: [company.id],
+		moviecompanylinks: r.many.moviecompanylink(),
+	},
+	movie: {
+		companies: r.many.company(),
+		moviecompanylinks: r.many.moviecompanylink(),
+		countries: r.many.country(),
+		moviecountrylinks: r.many.moviecountrylink(),
+		genres: r.many.genre(),
+		moviegenrelinks: r.many.moviegenrelink(),
+		keywords: r.many.keyword(),
+		moviekeywordlinks: r.many.moviekeywordlink(),
+		languages: r.many.language(),
+		movielanguagelinks: r.many.movielanguagelink(),
+		usersViaUsermoviefavorite: r.many.user({
+			from: r.movie.id.through(r.usermoviefavorite.movieId),
+			to: r.user.id.through(r.usermoviefavorite.userId),
+			alias: "movie_id_user_id_via_usermoviefavorite",
 		}),
-		movie: one(movie, {
-			fields: [moviecompanylink.movieId],
-			references: [movie.id],
+		usermoviefavorites: r.many.usermoviefavorite(),
+		usersViaUsermovierating: r.many.user({
+			from: r.movie.id.through(r.usermovierating.movieId),
+			to: r.user.id.through(r.usermovierating.userId),
+			alias: "movie_id_user_id_via_usermovierating",
 		}),
-	}),
-);
-
-export const moviecountrylinkRelations = relations(
-	moviecountrylink,
-	({ one }) => ({
-		country: one(country, {
-			fields: [moviecountrylink.countryId],
-			references: [country.id],
+		usermovieratings: r.many.usermovierating(),
+		usersViaUsermoviewatchlist: r.many.user({
+			from: r.movie.id.through(r.usermoviewatchlist.movieId),
+			to: r.user.id.through(r.usermoviewatchlist.userId),
+			alias: "movie_id_user_id_via_usermoviewatchlist",
 		}),
-		movie: one(movie, {
-			fields: [moviecountrylink.movieId],
-			references: [movie.id],
+		usermoviewatchlists: r.many.usermoviewatchlist(),
+		watchlists: r.many.watchlist(),
+	},
+	moviecompanylink: {
+		company: r.one.company({
+			from: r.moviecompanylink.companyId,
+			to: r.company.id,
 		}),
-	}),
-);
-
-export const moviegenrelinkRelations = relations(moviegenrelink, ({ one }) => ({
-	genre: one(genre, {
-		fields: [moviegenrelink.genreId],
-		references: [genre.id],
-	}),
-	movie: one(movie, {
-		fields: [moviegenrelink.movieId],
-		references: [movie.id],
-	}),
-}));
-
-export const moviekeywordlinkRelations = relations(
-	moviekeywordlink,
-	({ one }) => ({
-		keyword: one(keyword, {
-			fields: [moviekeywordlink.keywordId],
-			references: [keyword.id],
+		movie: r.one.movie({
+			from: r.moviecompanylink.movieId,
+			to: r.movie.id,
 		}),
-		movie: one(movie, {
-			fields: [moviekeywordlink.movieId],
-			references: [movie.id],
+	},
+	country: {
+		movies: r.many.movie({
+			from: r.country.id.through(r.moviecountrylink.countryId),
+			to: r.movie.id.through(r.moviecountrylink.movieId),
 		}),
-	}),
-);
-
-export const movielanguagelinkRelations = relations(
-	movielanguagelink,
-	({ one }) => ({
-		language: one(language, {
-			fields: [movielanguagelink.languageId],
-			references: [language.id],
+		moviecountrylinks: r.many.moviecountrylink(),
+	},
+	moviecountrylink: {
+		country: r.one.country({
+			from: r.moviecountrylink.countryId,
+			to: r.country.id,
 		}),
-		movie: one(movie, {
-			fields: [movielanguagelink.movieId],
-			references: [movie.id],
+		movie: r.one.movie({
+			from: r.moviecountrylink.movieId,
+			to: r.movie.id,
 		}),
-	}),
-);
-
-// Entity relations (through junction tables)
-export const companyRelations = relations(company, ({ many }) => ({
-	moviecompanylinks: many(moviecompanylink),
-}));
-
-export const countryRelations = relations(country, ({ many }) => ({
-	moviecountrylinks: many(moviecountrylink),
-}));
-
-export const genreRelations = relations(genre, ({ many }) => ({
-	moviegenrelinks: many(moviegenrelink),
-}));
-
-export const keywordRelations = relations(keyword, ({ many }) => ({
-	moviekeywordlinks: many(moviekeywordlink),
-}));
-
-export const languageRelations = relations(language, ({ many }) => ({
-	movielanguagelinks: many(movielanguagelink),
-}));
-
-export const movieRelations = relations(movie, ({ many }) => ({
-	moviecompanylinks: many(moviecompanylink),
-	moviecountrylinks: many(moviecountrylink),
-	moviegenrelinks: many(moviegenrelink),
-	moviekeywordlinks: many(moviekeywordlink),
-	movielanguagelinks: many(movielanguagelink),
-	favorites: many(usermoviefavorite),
-	watchlists: many(usermoviewatchlist),
-	ratings: many(usermovierating),
+	},
+	genre: {
+		movies: r.many.movie({
+			from: r.genre.id.through(r.moviegenrelink.genreId),
+			to: r.movie.id.through(r.moviegenrelink.movieId),
+		}),
+		moviegenrelinks: r.many.moviegenrelink(),
+	},
+	moviegenrelink: {
+		genre: r.one.genre({
+			from: r.moviegenrelink.genreId,
+			to: r.genre.id,
+		}),
+		movie: r.one.movie({
+			from: r.moviegenrelink.movieId,
+			to: r.movie.id,
+		}),
+	},
+	keyword: {
+		movies: r.many.movie({
+			from: r.keyword.id.through(r.moviekeywordlink.keywordId),
+			to: r.movie.id.through(r.moviekeywordlink.movieId),
+		}),
+		moviekeywordlinks: r.many.moviekeywordlink(),
+	},
+	moviekeywordlink: {
+		keyword: r.one.keyword({
+			from: r.moviekeywordlink.keywordId,
+			to: r.keyword.id,
+		}),
+		movie: r.one.movie({
+			from: r.moviekeywordlink.movieId,
+			to: r.movie.id,
+		}),
+	},
+	language: {
+		movies: r.many.movie({
+			from: r.language.id.through(r.movielanguagelink.languageId),
+			to: r.movie.id.through(r.movielanguagelink.movieId),
+		}),
+		movielanguagelinks: r.many.movielanguagelink(),
+	},
+	movielanguagelink: {
+		language: r.one.language({
+			from: r.movielanguagelink.languageId,
+			to: r.language.id,
+		}),
+		movie: r.one.movie({
+			from: r.movielanguagelink.movieId,
+			to: r.movie.id,
+		}),
+	},
+	session: {
+		user: r.one.user({
+			from: r.session.userId,
+			to: r.user.id,
+		}),
+	},
+	usermoviefavorite: {
+		movie: r.one.movie({
+			from: r.usermoviefavorite.movieId,
+			to: r.movie.id,
+		}),
+		user: r.one.user({
+			from: r.usermoviefavorite.userId,
+			to: r.user.id,
+		}),
+	},
+	usermovierating: {
+		movie: r.one.movie({
+			from: r.usermovierating.movieId,
+			to: r.movie.id,
+		}),
+		user: r.one.user({
+			from: r.usermovierating.userId,
+			to: r.user.id,
+		}),
+	},
+	usermoviewatchlist: {
+		movie: r.one.movie({
+			from: r.usermoviewatchlist.movieId,
+			to: r.movie.id,
+		}),
+		user: r.one.user({
+			from: r.usermoviewatchlist.userId,
+			to: r.user.id,
+		}),
+	},
+	watchlist: {
+		movie: r.one.movie({
+			from: r.watchlist.movie_id,
+			to: r.movie.id,
+		}),
+	},
 }));

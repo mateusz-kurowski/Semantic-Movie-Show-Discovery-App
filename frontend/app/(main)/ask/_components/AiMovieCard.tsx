@@ -1,10 +1,9 @@
 "use client";
 import { Bookmark, BookmarkCheck, Star } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
+import TmdbImage from "@/components/shared/tmdb-image";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { getTmdbImageUrl } from "@/lib/utils/tmdbUtils";
 
 /**
  * Mirrors the tool output shape in catalog-api's chatService. Duplicated per the
@@ -51,17 +50,15 @@ const AiMovieCard = ({
 				href={`/movies/${movie.id}`}
 				className="relative block focus-visible:outline-2 focus-visible:outline-primary"
 			>
-				{movie.posterPath && (
-					<Image
-						src={getTmdbImageUrl(movie.posterPath)}
-						alt={movie.title}
-						className="aspect-[2/3] w-full bg-muted object-cover"
-						width={500}
-						height={750}
-						loading="lazy"
-						sizes="(max-width: 640px) 176px, 224px"
-					/>
-				)}
+				<TmdbImage
+					path={movie.posterPath}
+					alt={movie.title}
+					className="aspect-[2/3] w-full bg-muted object-cover"
+					width={500}
+					height={750}
+					loading="lazy"
+					sizes="(max-width: 640px) 176px, 224px"
+				/>
 				<span
 					aria-hidden="true"
 					className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"

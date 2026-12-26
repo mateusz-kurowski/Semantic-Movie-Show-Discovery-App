@@ -107,13 +107,13 @@ describe("MovieBanner", () => {
 		).toBeNull();
 	});
 
-	it("uses the original backdrop and the w500 poster", () => {
+	it("uses the w1280 backdrop and the w500 poster", () => {
 		renderWithQuery(<MovieBanner movie={movie} />);
 
 		expect(
 			screen.getByRole("img", { name: "Inception" }).getAttribute("src"),
 		).toContain(
-			encodeURIComponent("https://image.tmdb.org/t/p/original/backdrop.jpg"),
+			encodeURIComponent("https://image.tmdb.org/t/p/w1280/backdrop.jpg"),
 		);
 		expect(
 			screen.getByRole("img", { name: "Inception poster" }).getAttribute("src"),

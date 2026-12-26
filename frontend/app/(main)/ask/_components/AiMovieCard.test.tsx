@@ -83,6 +83,6 @@ describe("AiMovieCard", () => {
 		);
 
 		expect(screen.getByText("2014")).toBeInTheDocument();
-		expect(screen.queryByRole("img")).toBeNull();
+		expect(screen.getByRole("img", { name: movie.title }).tagName).toBe("DIV");
 	});
 });

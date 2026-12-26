@@ -10,8 +10,9 @@ http:
     type: json
     data: |-
       {
-        "phrase":"{{searchPhrase}}",
-        "topK":{{topK}}
+        "phrase": "{{searchPhrase}}",
+        "topK":{{topK}},
+        "rerank": true
       }
 
 settings:
