@@ -15,6 +15,7 @@ const getEmbedding = async (value: string) => {
 	const response = await embed({
 		model: voyageClient.embeddingModel(env.openAIEmbeddingModel),
 		value,
+		telemetry: { functionId: "embed-query", isEnabled: true },
 		providerOptions: {
 			voyage: {
 				inputType: "query",

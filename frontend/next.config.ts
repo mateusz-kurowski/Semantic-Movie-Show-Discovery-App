@@ -12,7 +12,7 @@ const nextConfig: NextConfig = {
 				pathname: "/t/p/**",
 			},
 		],
-		minimumCacheTTL: 86400,
+		minimumCacheTTL: 2592000,
 		formats: ["image/avif", "image/webp"],
 	},
 };

@@ -22,6 +22,15 @@ describe("Footer", () => {
 		expect(
 			screen.getByRole("link", { name: "Privacy Policy" }),
 		).toHaveAttribute("href", "/privacy-policy");
-		expect(screen.getAllByRole("link")).toHaveLength(3);
+		expect(screen.getAllByRole("link")).toHaveLength(4);
+	});
+
+	it("links to the project's GitHub repository", () => {
+		render(<Footer />);
+
+		expect(screen.getByRole("link", { name: "GitHub" })).toHaveAttribute(
+			"href",
+			"https://github.com/mateusz-kurowski/Semantic-Movie-Show-Discovery-App",
+		);
 	});
 });

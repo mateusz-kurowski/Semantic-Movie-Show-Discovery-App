@@ -1,3 +1,4 @@
+import { startActiveObservation } from "@langfuse/tracing";
 import { env } from "../models/envModel";
 
 // Same LiteLLM proxy the embedding service talks to, with the same key: the
@@ -74,7 +75,7 @@ const previewOf = (text: string, maxLength = 300): string => {
 // candidates, or on any rerank failure (timeout included), the input RRF
 // order is returned and the fallback is warn-logged with strategy, HTTP
 // status, model id, latency, reason, and a truncated raw-body preview.
-export const rerank = async <T extends { payload?: unknown }>(
+const runRerank = async <T extends { payload?: unknown }>(
 	query: string,
 	candidates: T[],
 ): Promise<T[]> => {
@@ -167,6 +168,26 @@ export const rerank = async <T extends { payload?: unknown }>(
 		return candidates;
 	}
 };
+
+export const rerank = <T extends { payload?: unknown }>(
+	query: string,
+	candidates: T[],
+): Promise<T[]> =>
+	startActiveObservation(
+		"rerank-candidates",
+		async (observation) => {
+			observation.update({
+				input: { query },
+				metadata: { candidates: candidates.length, model: env.rerankModel },
+			});
+			const ordered = await runRerank(query, candidates);
+			observation.update({
+				output: ordered.map((c) => (c.payload as RerankCandidatePayload)?.id),
+			});
+			return ordered;
+		},
+		{ asType: "retriever" },
+	);
 
 const rerankingService = { buildRerankDocument, rerank };
 

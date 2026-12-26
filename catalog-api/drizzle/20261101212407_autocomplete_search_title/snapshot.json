@@ -1,0 +1,87 @@
+{
+	"type": "diff",
+	"version": "9",
+	"dialect": "postgres",
+	"id": "ce89a51c-b8de-4afa-a1a5-e4a1598a00ea",
+	"prevIds": ["f9c977d2-c894-490e-b8a9-b13e679cb88a"],
+	"footprints": [
+		{
+			"statementType": "add_column",
+			"statementTarget": ["column", "public", "movie", "search_title"],
+			"writes": [
+				"s|col|public.movie.search_title",
+				"n|col|public.movie.search_title",
+				"e|col|public.movie.search_title"
+			],
+			"reads": ["n|tbl|public.movie", "n|sch|public"]
+		},
+		{
+			"statementType": "create_index",
+			"statementTarget": [
+				"index",
+				"public",
+				"movie",
+				"movie_search_title_trgm_idx"
+			],
+			"writes": [
+				"s|idx|public.movie_search_title_trgm_idx",
+				"n|idx|public.movie_search_title_trgm_idx",
+				"e|idx|public.movie_search_title_trgm_idx",
+				"n|rel|public.movie_search_title_trgm_idx"
+			],
+			"reads": [
+				"n|tbl|public.movie",
+				"n|sch|public",
+				"n|col|public.movie.search_title"
+			]
+		}
+	],
+	"deltas": [
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "movie",
+				"name": "search_title",
+				"type": "text",
+				"typeSchema": null,
+				"notNull": false,
+				"dimensions": 0,
+				"default": null,
+				"generated": {
+					"as": "normalize_title(title || ' ' || original_title)",
+					"type": "stored"
+				},
+				"identity": null,
+				"entityType": "columns"
+			}
+		},
+		{
+			"op": "create",
+			"row": {
+				"schema": "public",
+				"table": "movie",
+				"name": "movie_search_title_trgm_idx",
+				"nameExplicit": true,
+				"columns": [
+					{
+						"value": "search_title",
+						"isExpression": false,
+						"asc": true,
+						"nullsFirst": false,
+						"opclass": {
+							"name": "gin_trgm_ops",
+							"default": false
+						}
+					}
+				],
+				"isUnique": false,
+				"where": null,
+				"with": "",
+				"method": "gin",
+				"concurrently": false,
+				"entityType": "indexes"
+			}
+		}
+	]
+}

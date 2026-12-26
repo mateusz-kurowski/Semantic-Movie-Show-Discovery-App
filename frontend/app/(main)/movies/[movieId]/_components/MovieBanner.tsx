@@ -6,13 +6,12 @@ import {
 	Sparkles,
 	Star,
 } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
+import TmdbImage from "@/components/shared/tmdb-image";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import type { Movie } from "@/lib/api/movies";
 import { useWatchlistEntry } from "@/lib/hooks/useWatchlistEntry";
-import { getTmdbImageUrl } from "@/lib/utils/tmdbUtils";
 
 interface MovieBannerProps {
 	movie: Movie;
@@ -53,16 +52,16 @@ const MovieBanner = ({ movie }: MovieBannerProps) => {
 	return (
 		<>
 			<div className="relative h-[38vh] w-full overflow-hidden bg-surface-container-lowest sm:h-[46vh] md:h-[52vh]">
-				{movie.backdrop_path ? (
-					<Image
-						className="object-cover"
-						src={getTmdbImageUrl(movie.backdrop_path, "original")}
-						alt={movie.title}
-						fill
-						priority
-						sizes="100vw"
-					/>
-				) : null}
+				<TmdbImage
+					className="object-cover"
+					path={movie.backdrop_path}
+					tmdbSize="w1280"
+					fallback={null}
+					alt={movie.title}
+					fill
+					priority
+					sizes="100vw"
+				/>
 				<div
 					aria-hidden="true"
 					className="absolute inset-0 bg-linear-to-t from-background from-[4%] via-background/40 via-[55%] to-background/70"
@@ -71,22 +70,15 @@ const MovieBanner = ({ movie }: MovieBannerProps) => {
 
 			<div className="relative mx-auto -mt-24 flex w-full max-w-[1440px] flex-col gap-8 px-5 md:-mt-35 md:flex-row md:gap-10 md:px-16">
 				<div className="flex w-full shrink-0 flex-col gap-3 md:w-65">
-					{movie.poster_path ? (
-						<Image
-							className="aspect-[2/3] w-40 self-center rounded-2xl bg-muted object-cover shadow-[0_24px_60px_rgba(0,0,0,0.6)] md:w-full md:self-auto"
-							src={getTmdbImageUrl(movie.poster_path)}
-							alt={`${movie.title} poster`}
-							width={500}
-							height={750}
-							loading="eager"
-							sizes="(max-width: 768px) 160px, 260px"
-						/>
-					) : (
-						<div
-							aria-hidden="true"
-							className="aspect-[2/3] w-40 self-center rounded-2xl bg-surface-container-high md:w-full md:self-auto"
-						/>
-					)}
+					<TmdbImage
+						className="aspect-[2/3] w-40 self-center rounded-2xl bg-muted object-cover shadow-[0_24px_60px_rgba(0,0,0,0.6)] md:w-full md:self-auto"
+						path={movie.poster_path}
+						alt={`${movie.title} poster`}
+						width={500}
+						height={750}
+						loading="eager"
+						sizes="(max-width: 768px) 160px, 260px"
+					/>
 					{watchlist.canSave && (
 						<Button
 							size="lg"

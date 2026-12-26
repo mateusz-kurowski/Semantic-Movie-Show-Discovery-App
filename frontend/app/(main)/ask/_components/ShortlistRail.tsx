@@ -1,9 +1,8 @@
 "use client";
 import { Bookmark, BookmarkPlus, Loader2, Star, X } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
+import TmdbImage from "@/components/shared/tmdb-image";
 import { Button } from "@/components/ui/button";
-import { getTmdbImageUrl } from "@/lib/utils/tmdbUtils";
 import { formatRuntime, type MoviePick, releaseYear } from "./AiMovieCard";
 
 interface ShortlistRailProps {
@@ -50,19 +49,17 @@ const ShortlistRail = ({
 					key={movie.id}
 					className="flex gap-3 rounded-[14px] bg-card p-2.5 shadow-[0_4px_16px_rgb(0_0_0/0.35)]"
 				>
-					{movie.posterPath && (
-						<Link href={`/movies/${movie.id}`} className="flex-none">
-							<Image
-								src={getTmdbImageUrl(movie.posterPath)}
-								alt={movie.title}
-								className="w-12 rounded-lg bg-muted object-cover"
-								width={100}
-								height={150}
-								loading="lazy"
-								sizes="48px"
-							/>
-						</Link>
-					)}
+					<Link href={`/movies/${movie.id}`} className="flex-none">
+						<TmdbImage
+							path={movie.posterPath}
+							alt={movie.title}
+							className="aspect-[2/3] w-12 rounded-lg bg-muted object-cover"
+							width={100}
+							height={150}
+							loading="lazy"
+							sizes="48px"
+						/>
+					</Link>
 					<div className="flex min-w-0 flex-1 flex-col gap-1">
 						<Link
 							href={`/movies/${movie.id}`}

@@ -1,0 +1,50 @@
+{"id":"syn-01","category":"synonym","query":"gang of thieves plan an elaborate casino robbery"}
+{"id":"syn-02","category":"synonym","query":"lonely astronaut drifting in space"}
+{"id":"syn-03","category":"synonym","query":"cozy rainy-day mystery with an amateur detective"}
+{"id":"syn-04","category":"synonym","query":"feel-good underdog sports story"}
+{"id":"syn-05","category":"synonym","query":"slow-burn revenge thriller in the snow"}
+{"id":"syn-06","category":"synonym","query":"90s family adventure with kids on bikes"}
+{"id":"syn-07","category":"synonym","query":"scary house where a family is haunted by ghosts"}
+{"id":"syn-08","category":"synonym","query":"con artists pulling off a long swindle"}
+{"id":"syn-09","category":"synonym","query":"soldier trapped behind enemy lines trying to get home"}
+{"id":"syn-10","category":"synonym","query":"robot that falls in love with a human"}
+{"id":"syn-11","category":"synonym","query":"teenage outcasts who bond during a school detention"}
+{"id":"syn-12","category":"synonym","query":"sea monster terrorizes a beach town"}
+{"id":"syn-13","category":"synonym","query":"spider-man 2002"}
+{"id":"syn-14","category":"synonym","query":"dream heist where people enter each other's minds"}
+{"id":"syn-15","category":"synonym","query":"grieving widow starts over in a small coastal village"}
+{"id":"syn-16","category":"synonym","query":"survivors of a zombie outbreak hole up in a shopping mall"}
+{"id":"syn-17","category":"synonym","query":"chef who fights to save a failing family restaurant"}
+{"id":"num-01","category":"numeric","query":"sci-fi movies from the 90s"}
+{"id":"num-02","category":"numeric","query":"horror films released in 1980"}
+{"id":"num-03","category":"numeric","query":"animated movies from 2015"}
+{"id":"num-04","category":"numeric","query":"war movies before 1970"}
+{"id":"num-05","category":"numeric","query":"comedies from the 2000s"}
+{"id":"num-06","category":"numeric","query":"movies under 90 minutes"}
+{"id":"num-07","category":"numeric","query":"epic films longer than 3 hours"}
+{"id":"num-08","category":"numeric","query":"highly rated drama with a rating above 8"}
+{"id":"num-09","category":"numeric","query":"romance movies from the 1990s rated above 7"}
+{"id":"num-10","category":"numeric","query":"thrillers released after 2020"}
+{"id":"num-11","category":"numeric","query":"westerns from the 1960s"}
+{"id":"num-12","category":"numeric","query":"short animated family movies under 100 minutes"}
+{"id":"num-13","category":"numeric","query":"best documentaries of 2010"}
+{"id":"num-14","category":"numeric","query":"action movies from 1985"}
+{"id":"num-15","category":"numeric","query":"musicals from the 1950s"}
+{"id":"num-16","category":"numeric","query":"fantasy films from 2001 to 2003"}
+{"id":"num-17","category":"numeric","query":"crime movies between 1972 and 1979"}
+{"id":"hop-01","category":"multihop","query":"movies directed by the person who made Alien"}
+{"id":"hop-02","category":"multihop","query":"sequel to a film about a lonely astronaut"}
+{"id":"hop-03","category":"multihop","query":"films starring the lead actor of The Matrix in a sci-fi setting"}
+{"id":"hop-04","category":"multihop","query":"other movies by the director of Pulp Fiction"}
+{"id":"hop-05","category":"multihop","query":"movies in the same franchise as the film where a toy cowboy gets replaced"}
+{"id":"hop-06","category":"multihop","query":"remake of a Japanese horror film about a cursed videotape"}
+{"id":"hop-07","category":"multihop","query":"movies by the studio that made Spirited Away"}
+{"id":"hop-08","category":"multihop","query":"films based on a Stephen King novel about a haunted hotel"}
+{"id":"hop-09","category":"multihop","query":"prequel to the movie about a boy wizard's first year at a magic school"}
+{"id":"hop-10","category":"multihop","query":"movies where the actor from Forrest Gump plays a stranded castaway"}
+{"id":"hop-11","category":"multihop","query":"director of Inception's other films about time"}
+{"id":"hop-12","category":"multihop","query":"movies with the composer who scored Star Wars"}
+{"id":"hop-13","category":"multihop","query":"other superhero films from the director of The Dark Knight"}
+{"id":"hop-14","category":"multihop","query":"films adapted from a Tolkien book"}
+{"id":"hop-15","category":"multihop","query":"movies by the director of Parasite"}
+{"id":"hop-16","category":"multihop","query":"spin-offs of the film about a ship that hit an iceberg"}

@@ -1,3 +1,4 @@
+name: local
 variables:
   - name: url
     value: http://localhost:8080/api
@@ -12,7 +13,7 @@ variables:
   - name: chatId
     value: tkc1jsmkh8dyoj9ojtckqabg
   - name: searchPhrase
-    value: bat man 8
+    value: man who was bit by a spider and that turnded him into superhero
   - name: embedPhrase
     value: What are some good movies to watch?
   - name: topK

@@ -1,3 +1,4 @@
+import { startActiveObservation } from "@langfuse/tracing";
 import { cacheClient, qdrantClient } from "../clients";
 import { env, getCollectionName } from "../models/envModel";
 import embeddingService from "./openAIService";
@@ -10,11 +11,14 @@ type ScoredPoint = Awaited<
 	ReturnType<typeof qdrantService.hybridSearch>
 >[number];
 
+const movieId = (point: ScoredPoint) =>
+	(point.payload as RerankCandidatePayload | undefined)?.id;
+
 // Chunk dedup: keep the best-ranked hit per film; non-numeric ids are kept.
 const collapseToBestPerMovie = (points: ScoredPoint[]): ScoredPoint[] => {
 	const seen = new Set<number>();
 	return points.filter((point) => {
-		const id = (point.payload as RerankCandidatePayload | undefined)?.id;
+		const id = movieId(point);
 		if (typeof id !== "number") return true;
 		if (seen.has(id)) return false;
 		seen.add(id);
@@ -39,50 +43,47 @@ const clampWindow = (topK: number, offset: number) => {
 	return { safeOffset, safeTopK };
 };
 
-// Rerank flag is in-key (rerank:false entries never mix); offset/topK stay out so pages share one ranking.
+// Rerank flag is in-key (rerank:false entries never mix); pages share one cached ranking.
 const buildHybridCacheKey = (
 	phrase: string,
 	yearFilter: YearFilter | undefined,
 	rerankRequested: boolean,
-	candidateK: number,
-): string => {
-	const yearPart =
-		yearFilter?.yearFrom === undefined && yearFilter?.yearTo === undefined
-			? "none"
-			: `${yearFilter?.yearFrom ?? ""}-${yearFilter?.yearTo ?? ""}`;
-	return `hybrid:v1:phrase=${phrase}:yf=${yearPart}:rr=${rerankRequested ? 1 : 0}:ck=${candidateK}:mult=${env.rerankCandidateMultiplier}:max=${env.rerankCandidateMax}`;
+): string =>
+	`hybrid:v2:phrase=${phrase}:yf=${yearFilter?.yearFrom ?? ""}-${yearFilter?.yearTo ?? ""}:rr=${rerankRequested ? 1 : 0}:pool=${env.rerankCandidateMax}`;
+
+const readCache = async (key: string): Promise<ScoredPoint[] | null> => {
+	try {
+		if (!cacheClient.isOpen) return null;
+		const raw = await cacheClient.get(key);
+		const parsed = raw ? (JSON.parse(raw) as ScoredPoint[]) : null;
+		return Array.isArray(parsed) ? parsed : null;
+	} catch (err) {
+		console.warn(`[searchService] hybrid cache read failed key="${key}"`, err);
+		return null;
+	}
 };
 
-// Prefix-preserving merge: keep the cached head verbatim, append only missing movies.
-const mergeRankings = (
-	oldList: ScoredPoint[],
-	fresh: ScoredPoint[],
-): ScoredPoint[] => {
-	const seen = new Set<number>();
-	for (const point of oldList) {
-		const id = (point.payload as RerankCandidatePayload | undefined)?.id;
-		if (typeof id === "number") seen.add(id);
+const writeCache = async (key: string, points: ScoredPoint[]) => {
+	try {
+		if (!cacheClient.isOpen) return;
+		await cacheClient.setEx(
+			key,
+			env.rerankPageCacheTtlSeconds,
+			JSON.stringify(points),
+		);
+	} catch (err) {
+		console.warn(`[searchService] hybrid cache write failed key="${key}"`, err);
 	}
-	const merged = [...oldList];
-	for (const point of fresh) {
-		const id = (point.payload as RerankCandidatePayload | undefined)?.id;
-		if (typeof id !== "number" || !seen.has(id)) {
-			merged.push(point);
-			if (typeof id === "number") seen.add(id);
-		}
-	}
-	return merged;
 };
 
 const semanticSearch = async (phrase: string, topK: number, offset = 0) => {
+	const { safeOffset, safeTopK } = clampWindow(topK, offset);
+	if (safeTopK === 0) return [];
+
 	const embedding = await embeddingService.getEmbeddingWithCache(
 		phrase,
 		cacheClient,
 	);
-
-	const { safeOffset, safeTopK } = clampWindow(topK, offset);
-	if (safeTopK === 0) return [];
-
 	const points = await qdrantService.semanticSearch(
 		qdrantClient,
 		getCollectionName(),
@@ -92,7 +93,7 @@ const semanticSearch = async (phrase: string, topK: number, offset = 0) => {
 	return points.slice(safeOffset, safeOffset + safeTopK);
 };
 
-const hybridSearch = async (
+const runHybridSearch = async (
 	phrase: string,
 	topK: number,
 	yearFilter?: YearFilter,
@@ -100,84 +101,58 @@ const hybridSearch = async (
 ) => {
 	const { safeOffset, safeTopK } = clampWindow(topK, options?.offset ?? 0);
 	if (safeTopK === 0) return [];
-	const candidateK = Math.min(
-		safeTopK * env.rerankCandidateMultiplier,
-		env.rerankCandidateMax,
-	);
 	const rerankRequested = options?.rerank !== false;
-	const cacheKey = buildHybridCacheKey(
-		phrase,
-		yearFilter,
-		rerankRequested,
-		candidateK,
-	);
-	let cached: ScoredPoint[] | null = null;
-	try {
-		if (cacheClient.isOpen) {
-			const raw = await cacheClient.get(cacheKey);
-			if (raw) {
-				const parsed = JSON.parse(raw) as ScoredPoint[];
-				if (Array.isArray(parsed)) cached = parsed;
-			}
-		}
-	} catch (err) {
-		console.warn(
-			`[searchService] hybrid cache read failed key="${cacheKey}", falling back...`,
-			err,
+	const cacheKey = buildHybridCacheKey(phrase, yearFilter, rerankRequested);
+
+	let ranked = await readCache(cacheKey);
+	if (!ranked) {
+		const embedding = await embeddingService.getEmbeddingWithCache(
+			phrase,
+			cacheClient,
 		);
+		const points = await qdrantService.hybridSearch(
+			qdrantClient,
+			getCollectionName(),
+			embedding,
+			phrase,
+			env.rerankCandidateMax,
+			yearFilter,
+		);
+		const movies = collapseToBestPerMovie(points);
+		ranked = rerankRequested
+			? await rerankingService.rerank(phrase, movies)
+			: movies;
+		await writeCache(cacheKey, ranked);
 	}
-	if (cached && cached.length >= safeOffset + safeTopK) {
-		console.log(
-			`[searchService] hybrid cache hit-full key="${cacheKey}" offset=${safeOffset} topK=${safeTopK} cached=${cached.length}`,
-		);
-		return cached.slice(safeOffset, safeOffset + safeTopK);
-	}
-	if (cached) {
-		console.log(
-			`[searchService] hybrid cache hit-short-refetch key="${cacheKey}" offset=${safeOffset} topK=${safeTopK} cached=${cached.length}`,
-		);
-	} else {
-		console.log(
-			`[searchService] hybrid cache miss key="${cacheKey}" offset=${safeOffset} topK=${safeTopK}`,
-		);
-	}
-	const embedding = await embeddingService.getEmbeddingWithCache(
-		phrase,
-		cacheClient,
-	);
-	const points = await qdrantService.hybridSearch(
-		qdrantClient,
-		getCollectionName(),
-		embedding,
-		phrase,
-		candidateK + safeOffset,
-		yearFilter,
-	);
-	const movies = collapseToBestPerMovie(points);
-	const ordered = rerankRequested
-		? await rerankingService.rerank(phrase, movies)
-		: movies;
-	// Prefix-merge on hit-short refetch so served pages stay immutable.
-	const full = (cached ? mergeRankings(cached, ordered) : ordered).slice(
-		0,
-		MAX_SEARCH_WINDOW,
-	);
-	try {
-		if (cacheClient.isOpen) {
-			await cacheClient.setEx(
-				cacheKey,
-				env.rerankPageCacheTtlSeconds,
-				JSON.stringify(full),
-			);
-		}
-	} catch (err) {
-		console.warn(
-			`[searchService] hybrid cache write failed key="${cacheKey}", skipping...`,
-			err,
-		);
-	}
-	return full.slice(safeOffset, safeOffset + safeTopK);
+	return ranked.slice(safeOffset, safeOffset + safeTopK);
 };
+const hybridSearch = (
+	phrase: string,
+	topK: number,
+	yearFilter?: YearFilter,
+	options?: HybridSearchOptions,
+) =>
+	startActiveObservation(
+		"hybrid-search",
+		async (observation) => {
+			observation.update({
+				input: { phrase },
+				metadata: {
+					offset: options?.offset ?? 0,
+					rerank: options?.rerank !== false,
+					topK,
+					yearFilter,
+				},
+			});
+			const results = await runHybridSearch(phrase, topK, yearFilter, options);
+			observation.update({
+				output: results.map((point) => point.id),
+			});
+			return results;
+		},
+		{ asType: "retriever" },
+	);
+
 export const searchService = {
 	hybridSearch,
 	semanticSearch,

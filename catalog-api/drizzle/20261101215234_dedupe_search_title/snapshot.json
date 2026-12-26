@@ -1,0 +1,52 @@
+{
+	"type": "diff",
+	"version": "9",
+	"dialect": "postgres",
+	"id": "92008e82-b1ff-4a60-b814-4dfd2fee5ad9",
+	"prevIds": ["ce89a51c-b8de-4afa-a1a5-e4a1598a00ea"],
+	"footprints": [
+		{
+			"statementType": "recreate_column",
+			"statementTarget": ["column", "public", "movie", "search_title"],
+			"writes": [
+				"s|col|public.movie.search_title",
+				"n|col|public.movie.search_title",
+				"e|col|public.movie.search_title"
+			],
+			"reads": ["n|tbl|public.movie", "n|sch|public"],
+			"sqlHash": "b8dcbb5a7bb6e5fc"
+		},
+		{
+			"statementType": "create_index",
+			"statementTarget": [
+				"index",
+				"public",
+				"movie",
+				"movie_search_title_trgm_idx"
+			],
+			"writes": [
+				"s|idx|public.movie_search_title_trgm_idx",
+				"n|idx|public.movie_search_title_trgm_idx",
+				"e|idx|public.movie_search_title_trgm_idx",
+				"n|rel|public.movie_search_title_trgm_idx"
+			],
+			"reads": [
+				"n|tbl|public.movie",
+				"n|sch|public",
+				"n|col|public.movie.search_title"
+			]
+		}
+	],
+	"deltas": [
+		{
+			"op": "alter",
+			"key": "columns\u0000[\"public\",\"movie\",\"search_title\"]",
+			"set": {
+				"generated": {
+					"as": "normalize_title(CASE WHEN lower(title) = lower(original_title) THEN title ELSE title || ' ' || original_title END)",
+					"type": "stored"
+				}
+			}
+		}
+	]
+}

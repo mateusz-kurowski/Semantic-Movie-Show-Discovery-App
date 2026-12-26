@@ -1,5 +1,4 @@
 import { createId } from "@paralleldrive/cuid2";
-import { relations } from "drizzle-orm";
 import { jsonb, pgTable, text, timestamp } from "drizzle-orm/pg-core";
 import type { MoviePick } from "../services/chatService";
 
@@ -37,15 +36,3 @@ export const messages = pgTable("messages", {
 		.defaultNow()
 		.notNull(),
 });
-
-// 3. Relacje Drizzle (dla zapytań przez db.query)
-export const chatsRelations = relations(chats, ({ many }) => ({
-	messages: many(messages),
-}));
-
-export const messagesRelations = relations(messages, ({ one }) => ({
-	chat: one(chats, {
-		fields: [messages.chatId],
-		references: [chats.id],
-	}),
-}));
