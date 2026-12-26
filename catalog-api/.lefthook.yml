@@ -10,5 +10,5 @@ pre-push:
   commands:
     check:
       glob: "**/*.{js,ts,cjs,mjs,d.cts,d.mts,jsx,tsx,json,jsonc,css}"
-      run: bunx @biomejs/biome check --no-errors-on-unmatched --colors=off {push_files}
+      run: bunx @biomejs/biome check --error-on-warnings --no-errors-on-unmatched --colors=off {push_files}
       root: catalog-api/
