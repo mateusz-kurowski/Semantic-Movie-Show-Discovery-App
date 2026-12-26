@@ -14,8 +14,6 @@ variables:
     value: tkc1jsmkh8dyoj9ojtckqabg
   - name: searchPhrase
     value: man who was bit by a spider and that turnded him into superhero
-  - name: embedPhrase
-    value: What are some good movies to watch?
   - name: topK
     value: "20"
   - name: moviesLimit

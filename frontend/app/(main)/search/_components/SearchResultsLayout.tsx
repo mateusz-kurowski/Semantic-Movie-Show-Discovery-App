@@ -13,7 +13,6 @@ import MoviesGrid from "@/components/shared/movies-grid";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { type SearchResult, searchService } from "@/lib/api/search";
-import SearchFilters from "./SearchFilters";
 
 export const SEARCH_PAGE_SIZE = 10;
 // Keeps in step with POPULAR_PAGE_SIZE = 10 on discover/popular: one page of
@@ -93,8 +92,7 @@ const SearchResultsLayout = ({ phrase }: SearchResultsLayoutProps) => {
 
 	return (
 		<main className="mx-auto flex w-full max-w-360 flex-1 flex-row gap-6 px-4 py-8 sm:px-6 lg:px-8">
-			<SearchFilters />
-			<div className="width-2/3">
+			<div className="min-w-0 flex-1">
 				<div className="top-results-section flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
 					<div className="title-and-count-section flex flex-col items-start gap-2">
 						<p className="text-xs font-semibold tracking-widest text-outline uppercase">

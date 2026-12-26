@@ -13,8 +13,6 @@ variables:
     value: replace-me
   - name: searchPhrase
     value: bat man 8
-  - name: embedPhrase
-    value: What are some good movies to watch?
   - name: topK
     value: "5"
   - name: moviesLimit
