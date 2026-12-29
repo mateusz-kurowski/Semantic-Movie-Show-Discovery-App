@@ -5,7 +5,7 @@
 		"@elysiajs/openapi": "^1.4.17",
 		"@langfuse/client": "^5.14.0",
 		"@langfuse/otel": "^5.14.0",
-		"@langfuse/tracing": "^5.14.0",
+		"@langfuse/tracing": "^6.0.0",
 		"@langfuse/vercel-ai-sdk": "^5.14.0",
 		"@opentelemetry/sdk-node": "^0.222.0",
 		"@paralleldrive/cuid2": "^3.3.0",
