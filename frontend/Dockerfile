@@ -60,8 +60,8 @@ COPY --from=builder --chown=bun:bun /app/public ./public
 
 
 # Set the correct permission for prerender cache
-RUN mkdir .next
-RUN chown bun:bun .next
+RUN mkdir -p .next/cache
+RUN chown -R bun:bun .next
 
 # Automatically leverage output traces to reduce image size
 # https://nextjs.org/docs/advanced-features/output-file-tracing

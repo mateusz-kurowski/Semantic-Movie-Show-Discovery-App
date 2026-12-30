@@ -13,7 +13,7 @@ const nextConfig: NextConfig = {
 			},
 		],
 		minimumCacheTTL: 2592000,
-		formats: ["image/avif", "image/webp"],
+		formats: ["image/webp"],
 	},
 };
 
