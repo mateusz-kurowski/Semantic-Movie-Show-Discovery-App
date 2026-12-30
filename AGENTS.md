@@ -69,6 +69,7 @@ Docker tags follow the same split: `:latest` tracks the tip of `main` (published
 
 ## Project rules
 
+- **Deliver requested changes as a PR.** When asked to change the repo, finish by branching off `main`, committing, pushing and opening a pull request.
 - **Conventional Commits.** All commit messages must follow the `type(scope): summary` format (`feat`, `fix`, `refactor`, `chore`, `test`, `docs`, etc.). Prefer scoping to the service directory when the change is service-local, e.g. `fix(catalog-api): validate qdrant vector dimension`. The type now drives the release: only `feat`, `fix` and `deps` bump the version, so use `test:`/`refactor:`/`chore:` literally — labelling a test or a refactor as `feat:` publishes a minor release for it. Squash-merge PRs, so intermediate `fix:` commits for bugs that never reached `main` stay out of the changelog.
 - **No cross-service direct code imports.** `catalog-api`, `catalog-ingester`, `catalog-collector`, and `frontend` communicate only through Postgres, Qdrant, and HTTP — never import source files, packages, or modules across service directories. Shared data-shape changes are duplicated deliberately per service (see Architecture above), not extracted into a shared library.
 - **Never delete or weaken existing unit tests while refactoring.** If a refactor makes a test obsolete, that's a signal to update the test to match new behavior, not to delete or skip it. Removing test coverage requires explicit user confirmation first.
