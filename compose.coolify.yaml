@@ -90,3 +90,8 @@ services:
       - NEXT_TELEMETRY_DISABLED=1
       - NEXT_PUBLIC_SEARCH_API_URL=${NEXT_PUBLIC_SEARCH_API_URL:-http://catalog-api:3000}
       - NEXT_PUBLIC_TMDB_IMAGE_BASE_URL=https://image.tmdb.org/t/p/w500
+    volumes:
+      - catalog-ui-cache:/app/.next/cache
+
+volumes:
+  catalog-ui-cache:
