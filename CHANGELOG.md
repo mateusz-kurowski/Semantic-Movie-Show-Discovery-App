@@ -1,5 +1,36 @@
 # Changelog
 
+## [1.1.0](https://github.com/mateusz-kurowski/Semantic-Movie-Show-Discovery-App/compare/v1.0.0...v1.1.0) (2026-12-30)
+
+
+### Features
+
+* add configuration files and update Dockerfile for environment setup ([eb67135](https://github.com/mateusz-kurowski/Semantic-Movie-Show-Discovery-App/commit/eb67135e62d4a5dadb4a82cf2945823f4494182b))
+* add movies support to chat messages and enhance chat functionality ([7c5a9f9](https://github.com/mateusz-kurowski/Semantic-Movie-Show-Discovery-App/commit/7c5a9f94db341670bf8611e5fde2f1a6a46af6b9))
+* add rerank page cache TTL configuration and enhance hybrid search caching logic ([279c8c7](https://github.com/mateusz-kurowski/Semantic-Movie-Show-Discovery-App/commit/279c8c70e75c5f8e9b558be58291ae8cba82de29))
+* **catalog-api:** add title autocomplete and migrate to Drizzle v1 m… ([#33](https://github.com/mateusz-kurowski/Semantic-Movie-Show-Discovery-App/issues/33)) ([872e08f](https://github.com/mateusz-kurowski/Semantic-Movie-Show-Discovery-App/commit/872e08fa0d09b0c445ae0728ffdd305d0399c00f))
+* enhance chat functionality with movie details retrieval and year filtering ([e6f4275](https://github.com/mateusz-kurowski/Semantic-Movie-Show-Discovery-App/commit/e6f42755883906836fdfec2871cfef11453d5d81))
+* enhance image loading and caching strategies across components ([a922a72](https://github.com/mateusz-kurowski/Semantic-Movie-Show-Discovery-App/commit/a922a725f5e164d1521c9d492d3c81bbe1d01add))
+* enhance movie details layout with improved error handling and loading states ([c98a6fc](https://github.com/mateusz-kurowski/Semantic-Movie-Show-Discovery-App/commit/c98a6fc8f387bc1034b5394a16e9361fc28bcf44))
+* **frontend:** add app icon and favicon ([#34](https://github.com/mateusz-kurowski/Semantic-Movie-Show-Discovery-App/issues/34)) ([ae3c46d](https://github.com/mateusz-kurowski/Semantic-Movie-Show-Discovery-App/commit/ae3c46d631eff8bfce4991741eab89b6bc114a10))
+* implement infinite scrolling for popular movies and search results ([f60b049](https://github.com/mateusz-kurowski/Semantic-Movie-Show-Discovery-App/commit/f60b04987512b3f097196552be31d73bfea001b0))
+* implement OpenAPI schema generation and better authentication routes ([13400a1](https://github.com/mateusz-kurowski/Semantic-Movie-Show-Discovery-App/commit/13400a1d2d3a65c7916d0818bf087032e0b1fcfe))
+* implement reranking functionality with configurable options and integrate into search service ([e11c35a](https://github.com/mateusz-kurowski/Semantic-Movie-Show-Discovery-App/commit/e11c35ab3bdf4724534ee8512151e9d2b4f0a439))
+* improve search results layout and user interaction ([c98a6fc](https://github.com/mateusz-kurowski/Semantic-Movie-Show-Discovery-App/commit/c98a6fc8f387bc1034b5394a16e9361fc28bcf44))
+* integrate OpenTelemetry for tracing and logging enhancements ([2cab0ef](https://github.com/mateusz-kurowski/Semantic-Movie-Show-Discovery-App/commit/2cab0ef4af1b998945a8274a29639f8ab156a144))
+* integrate Redis caching for embeddings and improve ingestion pr… ([#18](https://github.com/mateusz-kurowski/Semantic-Movie-Show-Discovery-App/issues/18)) ([5f1527f](https://github.com/mateusz-kurowski/Semantic-Movie-Show-Discovery-App/commit/5f1527f81960c474a7021531db700a42c64ae7fe))
+* refine featured movies grid and home page layout ([c98a6fc](https://github.com/mateusz-kurowski/Semantic-Movie-Show-Discovery-App/commit/c98a6fc8f387bc1034b5394a16e9361fc28bcf44))
+* restructure chat API requests and update environment configurations ([#21](https://github.com/mateusz-kurowski/Semantic-Movie-Show-Discovery-App/issues/21)) ([2f734e0](https://github.com/mateusz-kurowski/Semantic-Movie-Show-Discovery-App/commit/2f734e0bedc6faa61bd94c954302f412814f1061))
+* update page components for better async handling and metadata ([c98a6fc](https://github.com/mateusz-kurowski/Semantic-Movie-Show-Discovery-App/commit/c98a6fc8f387bc1034b5394a16e9361fc28bcf44))
+
+
+### Bug Fixes
+
+* **catalog-collector:** copy config into Docker image ([#39](https://github.com/mateusz-kurowski/Semantic-Movie-Show-Discovery-App/issues/39)) ([a664322](https://github.com/mateusz-kurowski/Semantic-Movie-Show-Discovery-App/commit/a6643224408cdb6c729786a7b6222e0bd889897c))
+* **frontend:** patch next and better-auth security advisories ([#36](https://github.com/mateusz-kurowski/Semantic-Movie-Show-Discovery-App/issues/36)) ([18f7151](https://github.com/mateusz-kurowski/Semantic-Movie-Show-Discovery-App/commit/18f715116ce624cbbd3aa8e3c07f0ca66ba3ed9c))
+* **frontend:** speed up first load of movie images ([#38](https://github.com/mateusz-kurowski/Semantic-Movie-Show-Discovery-App/issues/38)) ([8d0f15d](https://github.com/mateusz-kurowski/Semantic-Movie-Show-Discovery-App/commit/8d0f15d64e0387a847bc47699499de2509874372))
+* improve search form validation and user feedback ([c98a6fc](https://github.com/mateusz-kurowski/Semantic-Movie-Show-Discovery-App/commit/c98a6fc8f387bc1034b5394a16e9361fc28bcf44))
+
 ## 1.0.0 (2026-09-05)
 
 
