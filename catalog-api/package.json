@@ -7,7 +7,7 @@
 		"@langfuse/otel": "^5.14.0",
 		"@langfuse/tracing": "^5.14.0",
 		"@langfuse/vercel-ai-sdk": "^5.14.0",
-		"@opentelemetry/sdk-node": "^0.222.0",
+		"@opentelemetry/sdk-node": "^0.303.0",
 		"@paralleldrive/cuid2": "^3.3.0",
 		"@qdrant/js-client-rest": "^1.21.0",
 		"ai": "^7.1.20",
@@ -22,7 +22,7 @@
 		"zod": "^4.6.7"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "2.5.7",
+		"@biomejs/biome": "2.6.12",
 		"@types/pg": "^8.23.1",
 		"bun-types": "latest",
 		"drizzle-kit": "^1.0.0-rc.5-ab785fc",
