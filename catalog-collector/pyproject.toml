@@ -31,3 +31,7 @@ dev = [
 pythonpath = [
   "src"
 ]
+
+# Without this section Ruff skips this file when run from the repo root (as CI
+# does) and never learns requires-python.
+[tool.ruff]
