@@ -183,8 +183,7 @@ Qdrant was chosen because it requires manual configuration of HNSW, quantization
 │
 ├── compose.yaml                  # Local development compose
 ├── compose.coolify.yaml          # Coolify deployment compose
-├── .env.example                  # Shared env template
-└── sonar-project.properties      # SonarQube config
+└── .env.example                  # Shared env template
 ```
 
 ---
