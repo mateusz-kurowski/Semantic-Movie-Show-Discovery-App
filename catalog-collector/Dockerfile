@@ -14,6 +14,7 @@ COPY pyproject.toml uv.lock ./
 # Install final project package
 RUN --mount=type=cache,target=/root/.cache/uv uv sync --frozen
 
+COPY config/ config/
 COPY src/ src/
 
 
